@@ -21,14 +21,8 @@ import { TransactionModule } from './transactions/transaction.module';
         entities: [__dirname + '/**/*.entity{.ts,.js}'],
         synchronize: configService.get('NODE_ENV') !== 'production',
         logging: configService.get('NODE_ENV') === 'development',
-        namingStrategy: {
-          tableName: (className: string, customName?: string) => {
-            return customName || className.toLowerCase().replace(/([A-Z])/g, '_$1').slice(1) + 's';
-          },
-          columnName: (propertyName: string, customName?: string) => {
-            return customName || propertyName.replace(/([A-Z])/g, '_$1').toLowerCase();
-          },
-        },
+        // Use snake_case naming for database
+        autoLoadEntities: true,
       }),
       inject: [ConfigService],
     }),
