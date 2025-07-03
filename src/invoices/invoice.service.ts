@@ -56,11 +56,22 @@ export class InvoiceService {
       guestName?: string;
       dateFrom?: string;
       dateTo?: string;
-      page?: number;
-      limit?: number;
+      page?: number | string;
+      limit?: number | string;
     } = {}
   ): Promise<{ data: Invoice[]; total: number; page: number; limit: number }> {
-    const { status, guestName, dateFrom, dateTo, page = 1, limit = 20 } = options;
+    const { 
+      status, 
+      guestName, 
+      dateFrom, 
+      dateTo, 
+      page: pageParam = 1, 
+      limit: limitParam = 20 
+    } = options;
+    
+    // Convert string parameters to numbers with fallbacks
+    const page = typeof pageParam === 'string' ? parseInt(pageParam, 10) || 1 : pageParam || 1;
+    const limit = typeof limitParam === 'string' ? parseInt(limitParam, 10) || 20 : limitParam || 20;
 
     const queryBuilder = this.invoiceRepository
       .createQueryBuilder('invoice')
